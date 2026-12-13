@@ -222,8 +222,8 @@
     oppna(`<div class="inne"><img src="${v.bild}" alt="${v.titel}"><div>
         <h2>${v.titel}</h2><p style="color:var(--mjuk)">${v.teknik || "Akvarell"}${v.storlek ? " · " + v.storlek + " cm" : ""} · ${v.tema}${v.sald ? "" : `<br>Passar i en ram ${v.storlek} cm`}</p>
         ${v.sald
-          ? '<p style="font-family:Fraunces,serif;font-size:28px;margin:10px 0">Såld</p><p>Den här har hittat ett hem. Vill du ha något liknande? Jag tar gärna beställningar.</p>'
-            + formular(`Liknande som "${v.titel}"`, "Fråga om en liknande tavla", "Berätta gärna vad du tänker dig, så hör jag av mig.")
+          ? '<p style="font-family:Fraunces,serif;font-size:28px;margin:10px 0">Såld</p><p>Den här har hittat ett hem. Fråga gärna, det kan finnas liknande tavlor i ateljén.</p>'
+            + formular(`Liknande som "${v.titel}"`, "Fråga om en liknande tavla", "Berätta gärna vad du tyckte om med den, så hör jag av mig om jag har något liknande.")
           : formular(v.titel, `Jag vill köpa "${v.titel}"`, kopUnder, '<p class="steg">Med eller utan ram?</p>' + ramval(v) + leveransval(true), { pris: v.pris, ram: RAM[v.storlek], frakt: FRAKT.tavla })}
       </div></div>`);
   }
