@@ -34,9 +34,9 @@ const VERK = [
   { nr: 25, titel: "Blåmes", ny: true,                bild: "bilder/29.jpg", storlek: "30×30", pris: 1200,  sald: false, tema: "Djur & natur" },
   { nr: 26, titel: "Sädesärla", ny: true,             bild: "bilder/30.jpg", storlek: "30×30", pris: 1200,  sald: false, tema: "Djur & natur" },
   { nr: 27, titel: "Koltrast", ny: true,              bild: "bilder/31.jpg", storlek: "30×30", pris: 1200,  sald: false, tema: "Djur & natur" },
-  // Renen: 2200 → 2800 kr. Hammarby: 1900 + 30 % = 2500 kr. Farmor skrev 40×50, men båda är liggande = 50×40.
+  // Renen: 2200 → 2800 kr. Farmor skrev 40×50, men den är liggande = 50×40.
+  // Hammarby (nr 29) borttagen 15/12 på farmors begäran.
   { nr: 28, titel: "Renen", ny: true,                 bild: "bilder/34.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Djur & natur" },
-  { nr: 29, titel: "Hammarby", ny: true,              bild: "bilder/35.jpg", storlek: "50×40", pris: 2500,  sald: false, tema: "Stad & människor" },
   // Sålda, storlek inte angiven av farmor (visas då utan mått).
   { nr: 30, titel: "Björkskog",                       bild: "bilder/32.jpg", storlek: null,    pris: null,  sald: true,  tema: "Landskap & ljus" },
   { nr: 31, titel: "Älgvandring",                     bild: "bilder/33.jpg", storlek: null,    pris: null,  sald: true,  tema: "Landskap & ljus" },
