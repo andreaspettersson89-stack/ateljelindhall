@@ -1,42 +1,45 @@
 // Tavlor, kort och priser på ateljelindhall.com. Ändra här, commit + push, så uppdateras sidan.
-// Priserna höjda 1/12 (Andreas/farmor): 30×30 1200, 30×40 1900, 40×40 2300, 40×50 2800, 50×70 3700.
+// Priser 29/12 enligt Louices mall: (målningens längd + bredd) × 40 = pris MED ram, minus inramningen = pris utan ram.
+// Utan ram / ram / med ram: 30×30 1100/260/1360, 30×40 1700/300/2000, 40×40 2000/400/2400, 40×50 2400/400/2800,
+// 50×50 2800/400/3200, 50×60 3100/500/3600, 60×60 3500/500/4000, 60×80 4200/600/4800.
+// 50×70 (3700 + 650) och fönstertavlorna (2500) är INTE ändrade 29/12, väntar på svar från Louice.
 // Sålda tavlor har kvar sitt gamla pris (visas inte).
 const VERK = [
-  { nr: 1,  titel: "Balans",                bild: "bilder/01.jpg", storlek: "40×40", pris: 2300,  sald: false, tema: "Stad & människor" },
-  { nr: 2,  titel: "Härliga Hugo",          bild: "bilder/02.jpg", storlek: "30×40", pris: 1900,  sald: false, tema: "Djur & natur" },
+  { nr: 1,  titel: "Balans",                bild: "bilder/01.jpg", storlek: "40×40", pris: 2000,  sald: false, tema: "Stad & människor" },
+  { nr: 2,  titel: "Härliga Hugo",          bild: "bilder/02.jpg", storlek: "30×40", pris: 1700,  sald: false, tema: "Djur & natur" },
   { nr: 3,  titel: "Byggarbetsplats",       bild: "bilder/03.jpg", storlek: "50×60", pris: 2900, sald: true,  tema: "Stad & människor" },
-  { nr: 4,  titel: "Med sikte på kottarna", bild: "bilder/04.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Djur & natur" },
-  { nr: 5,  titel: "Staden",                bild: "bilder/05.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor" },
+  { nr: 4,  titel: "Med sikte på kottarna", bild: "bilder/04.jpg", storlek: "40×50", pris: 2400,  sald: false, tema: "Djur & natur" },
+  { nr: 5,  titel: "Staden",                bild: "bilder/05.jpg", storlek: "40×50", pris: 2400,  sald: false, tema: "Stad & människor" },
   { nr: 6,  titel: "7:ans spårvagn",        bild: "bilder/06.jpg", storlek: "40×50", pris: 2800,  sald: true,  tema: "Stad & människor" },
-  { nr: 7,  titel: "Stor humla",            bild: "bilder/07.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Djur & natur" },
+  { nr: 7,  titel: "Stor humla",            bild: "bilder/07.jpg", storlek: "50×40", pris: 2400,  sald: false, tema: "Djur & natur" },
   { nr: 8,  titel: "Stugbyn",               bild: "bilder/08.jpg", storlek: "50×70", pris: 3700,  sald: false, tema: "Landskap & ljus" },
   { nr: 9,  titel: "Skymning",              bild: "bilder/09.jpg", storlek: "50×70", pris: 3200, sald: true,  tema: "Landskap & ljus" },
-  { nr: 10, titel: "Prästkrage",            bild: "bilder/10.jpg", storlek: "30×30", pris: 1200,   sald: false, tema: "Djur & natur" },
-  { nr: 11, titel: "Solnedgång",            bild: "bilder/11.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Landskap & ljus" },
+  { nr: 10, titel: "Prästkrage",            bild: "bilder/10.jpg", storlek: "30×30", pris: 1100,   sald: false, tema: "Djur & natur" },
+  { nr: 11, titel: "Solnedgång",            bild: "bilder/11.jpg", storlek: "40×50", pris: 2400,  sald: false, tema: "Landskap & ljus" },
   { nr: 12, titel: "Kallt landskap",        bild: "bilder/12.jpg", storlek: "50×70", pris: 3700,  sald: false, tema: "Landskap & ljus" },
   { nr: 13, titel: "Färgglatt",             bild: "bilder/13.jpg", storlek: "40×50", pris: 2200, sald: true,  tema: "Stad & människor" },
-  { nr: 14, titel: "Hand i hand",           bild: "bilder/14.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Stad & människor" },
+  { nr: 14, titel: "Hand i hand",           bild: "bilder/14.jpg", storlek: "50×40", pris: 2400,  sald: false, tema: "Stad & människor" },
   { nr: 15, titel: "Vänner",                bild: "bilder/15.jpg", storlek: "50×40", pris: 2200, sald: true,  tema: "Landskap & ljus" },
-  { nr: 16, titel: "Skogens guld",          bild: "bilder/16.jpg", storlek: "40×40", pris: 2300,  sald: false, tema: "Djur & natur" },
+  { nr: 16, titel: "Skogens guld",          bild: "bilder/16.jpg", storlek: "40×40", pris: 2000,  sald: false, tema: "Djur & natur" },
   { nr: 17, titel: "Trandans",              bild: "bilder/17.jpg", storlek: "30×30", pris: 900,  sald: true,  tema: "Djur & natur" },
   { nr: 18, titel: "Kristallkrona",         bild: "bilder/18.jpg", storlek: "50×70", pris: 3700,  sald: false, tema: "Stad & människor" },
   // Nya 5/12 (farmor via sms). Fönstertavlorna 2500 kr/st (farmor rättade 5/12 kväll).
 // 7:ans spårvagn såld (Andreas 5/12).
   // Titlarna tolkade efter fönstrets färg: röd tavla med svart fönster = Svart fönster. Inte bekräftat.
-  { nr: 19, titel: "Paret", ny: true,                 bild: "bilder/23.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor" },
+  { nr: 19, titel: "Paret", ny: true,                 bild: "bilder/23.jpg", storlek: "40×50", pris: 2400,  sald: false, tema: "Stad & människor" },
   { nr: 20, titel: "Svart fönster", ny: true,         bild: "bilder/24.jpg", storlek: "40×50", pris: 2500,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
   { nr: 21, titel: "Rött fönster", ny: true,          bild: "bilder/25.jpg", storlek: "40×50", pris: 2500,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
   // Nya 5/12 kväll (farmor via sms): 2200 kr + 30 % = 2800 kr.
-  { nr: 22, titel: "Hästen", ny: true,                bild: "bilder/26.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Djur & natur" },
-  { nr: 23, titel: "Tågperrong", ny: true,            bild: "bilder/27.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Stad & människor" },
-  { nr: 24, titel: "Nyköpingshus", ny: true,          bild: "bilder/28.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Landskap & ljus" },
+  { nr: 22, titel: "Hästen", ny: true,                bild: "bilder/26.jpg", storlek: "40×50", pris: 2400,  sald: false, tema: "Djur & natur" },
+  { nr: 23, titel: "Tågperrong", ny: true,            bild: "bilder/27.jpg", storlek: "50×40", pris: 2400,  sald: false, tema: "Stad & människor" },
+  { nr: 24, titel: "Nyköpingshus", ny: true,          bild: "bilder/28.jpg", storlek: "50×40", pris: 2400,  sald: false, tema: "Landskap & ljus" },
   // Nya 6/12 (farmor via sms): tre fåglar 30×30, 900 kr + 30 % = 1200 kr/st.
-  { nr: 25, titel: "Blåmes", ny: true,                bild: "bilder/29.jpg", storlek: "30×30", pris: 1200,  sald: false, tema: "Djur & natur" },
-  { nr: 26, titel: "Sädesärla", ny: true,             bild: "bilder/30.jpg", storlek: "30×30", pris: 1200,  sald: false, tema: "Djur & natur" },
-  { nr: 27, titel: "Koltrast", ny: true,              bild: "bilder/31.jpg", storlek: "30×30", pris: 1200,  sald: false, tema: "Djur & natur" },
+  { nr: 25, titel: "Blåmes", ny: true,                bild: "bilder/29.jpg", storlek: "30×30", pris: 1100,  sald: false, tema: "Djur & natur" },
+  { nr: 26, titel: "Sädesärla", ny: true,             bild: "bilder/30.jpg", storlek: "30×30", pris: 1100,  sald: false, tema: "Djur & natur" },
+  { nr: 27, titel: "Koltrast", ny: true,              bild: "bilder/31.jpg", storlek: "30×30", pris: 1100,  sald: false, tema: "Djur & natur" },
   // Renen: 2200 → 2800 kr. Farmor skrev 40×50, men den är liggande = 50×40.
   // Hammarby (nr 29) borttagen 15/12 på farmors begäran.
-  { nr: 28, titel: "Renen", ny: true,                 bild: "bilder/34.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Djur & natur" },
+  { nr: 28, titel: "Renen", ny: true,                 bild: "bilder/34.jpg", storlek: "50×40", pris: 2400,  sald: false, tema: "Djur & natur" },
   // Sålda, storlek inte angiven av farmor (visas då utan mått).
   { nr: 30, titel: "Björkskog",                       bild: "bilder/32.jpg", storlek: null,    pris: null,  sald: true,  tema: "Landskap & ljus" },
   { nr: 31, titel: "Älgvandring",                     bild: "bilder/33.jpg", storlek: null,    pris: null,  sald: true,  tema: "Landskap & ljus" },
@@ -57,9 +60,9 @@ const OM_MIG = [
   "Inom akvarellmåleriet är jag huvudsakligen självlärd men har gått kurser hos olika konstnärer för att utveckla mitt måleri och få inspiration.",
 ];
 
-// Tillägg för ram per storlek (glas, passepartout, syrafri bakskiva + arbete). Beslutat 1/12:
-// små +450, mellan +550, stora +650. Andra mått = offert (saknas i listan → "offert").
-const RAM = { "30×30": 450, "30×40": 450, "40×40": 550, "40×50": 550, "50×40": 550, "50×50": 650, "50×60": 650, "50×70": 650 };
+// Tillägg för ram per storlek (glas, passepartout, syrafri bakskiva), "Kostnad inramning" i Louices mall 29/12.
+// 50×70 har kvar det gamla tillägget tills priset är klart. Andra mått = offert (saknas i listan → "offert").
+const RAM = { "30×30": 260, "30×40": 300, "40×40": 400, "40×50": 400, "50×40": 400, "50×50": 400, "50×60": 500, "50×70": 650 };
 
 // Frakt inom Sverige. Uppskattning 1/12 (hurbra.se 15/11: 1 kg 73–105 kr) + förpackning.
 // Gäller tills Louice provat en riktig försändelse.
